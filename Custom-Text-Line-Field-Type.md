@@ -1,5 +1,8 @@
+`ezplatform-fieldtype-library` provides abstract implementation for the field type which value is represented as `string` e.g postcode code, phone number, e-mail. 
 
-## 1. Create Field Type Definition 
+## Example
+
+### 1. Create Field Type Definition 
 
 ```php
 <?php
@@ -19,7 +22,7 @@ final class Type extends AbstractTextLine
 }
 ```
 
-## 2. Provide `TextLineFormat` implementation 
+### 2. Provide `TextLineFormat` implementation 
 
 ```php
 <?php
@@ -42,7 +45,7 @@ final class Format implements TextLineFormat
 }
 ```
 
-## 3. Configure services
+### 3. Configure services
 
 Add the following service definitions: 
 
@@ -81,6 +84,3 @@ services:
             - { name: ezplatform.field_type.form_mapper.value, fieldType: postalcode }
 ```
 
-
-
- 
