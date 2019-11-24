@@ -86,3 +86,31 @@ services:
             - { name: ezplatform.field_type.form_mapper.value, fieldType: postalcode }
 ```
 
+## Build-in `TextLineFormat` implementations
+
+This package provides two default implementations of `TextLineFormat` interface which could be used by your field type:
+
+### `NullTextLineFormat` 
+
+It's accept all given data. 
+
+```yaml
+services:
+    # ...
+    app.field_type.custom_text_line.format:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractTextLine\NullTextLineFormat
+
+```
+
+### `PatternTextLineFormat` 
+
+Accepts values matching regular expression passed as first argument of the constructor 
+
+```yaml
+services:
+    # ...
+    app.field_type.custom_text_line.format:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractTextLine\PatternTextLineFormat
+        arguments:
+            $pattern: '/^[0-9]{2}-[0-9]{3}$/'  
+```
