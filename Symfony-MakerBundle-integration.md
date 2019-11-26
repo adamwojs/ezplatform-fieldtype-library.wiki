@@ -1,0 +1,1 @@
+`ezplatform-fieldtype-library` integrates with [Symfony MakerBundle](https://symfony.com/doc/current/bundles/SymfonyMakerBundle/index.html)
