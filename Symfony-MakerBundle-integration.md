@@ -1,6 +1,6 @@
 Integration with [Symfony MakerBundle](https://symfony.com/doc/current/bundles/SymfonyMakerBundle/index.html) speeds up time needed to implement your custom field type based on provided abstractions.  
 
-## Available makers
+## Available commands
 
 | Name                                  | Description                                        |
 |---------------------------------------|----------------------------------------------------|
