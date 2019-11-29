@@ -1,8 +1,8 @@
-`ezplatform-fieldtype-library` provides abstract implementation for the field types which value is represented as `string` e.g postcode code, phone number, e-mail. 
+`ezplatform-fieldtype-library` provides an abstract implementation for the field types which value is represented as `string` e.g postcode code, phone number, e-mail. 
 
 ## Example
 
-The following example show how to build Postal Code field type. Accepted format is `DD-DDD` where the `D` is any digit e.g. `31-916` (it's format used in Poland).    
+The following example shows how to build the Postal Code field type. The accepted format is `DD-DDD` where the `D` is any digit e.g. `31-916` (it's the format used in Poland).    
 
 ### 1. Create Field Type Definition 
 
@@ -104,7 +104,7 @@ services:
 
 ### `PatternTextLineFormat` 
 
-Accepts values matching regular expression passed as first argument of the constructor 
+Accepts values matching regular expression passed as the first argument of the constructor 
 
 ```yaml
 services:
