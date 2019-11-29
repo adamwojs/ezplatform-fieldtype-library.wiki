@@ -1,4 +1,3 @@
-ezplatform-fieldtype-library provides abstract implementation for the field types which value is represented as string e.g postcode code, phone number, e-mail.
 
 ## Example
 
