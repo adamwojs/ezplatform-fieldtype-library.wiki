@@ -4,7 +4,7 @@ The following example shows how to build the [U.S. State](https://en.wikipedia.o
 
 ### 1. Create Value Object representing the state
 
-Create the Value Object representing the U.S. State with two properties: the name and code of the state.
+Create the Value Object representing the [U.S. State](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States) with two properties: the name and code of the state.
 
 ```php
 <?php
