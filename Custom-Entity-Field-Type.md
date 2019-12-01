@@ -7,11 +7,6 @@
 ```php
 ```
 
-### 2. Provide `ChoiceProvider` implementation 
-
-```php
-```
-
 ### 3. Configure services
 
 ```yaml
