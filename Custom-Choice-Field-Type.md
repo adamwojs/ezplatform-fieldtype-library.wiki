@@ -1,4 +1,4 @@
-## Example #1
+## Example #1: Enumerated values 
 
 The following example shows how to build the [U.S. State](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States) choice field type. 
 
@@ -161,6 +161,38 @@ services:
         tags:
             - { name: ezplatform.field_type.form_mapper.definition, fieldType: state }
 ```
+
+### Example 2: Doctrine Entity
+
+### 1. Create Entity representing the product categpory
+
+### 2. Create Field Type Definition 
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\FieldType\ProductCategoryChoice;
+
+use AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractChoice\Type as AbstractChoiceType;
+
+final class Type extends AbstractChoiceType
+{
+    public function getFieldTypeIdentifier(): string
+    {
+        return 'productcategory';
+    }
+}
+```
+
+### 3. Provide `ChoiceProvider` implementation 
+
+### 4. Configure services
+
+```yaml
+```
+
 
 ## Build-in `ChoiceProvider` implementations
 
