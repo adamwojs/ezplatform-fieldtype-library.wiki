@@ -164,7 +164,52 @@ services:
 
 ### Example 2: Doctrine Entity
 
-### 1. Create Entity representing the product categpory
+The following example shows how to build the Product Category choice field type.
+
+### 1. Create Entity representing the product category
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\Entity;
+
+use Doctrine\ORM\Mapping as ORM;
+
+/**
+ * @ORM\Entity
+ */
+class ProductCategory
+{
+    /**
+     * @ORM\Id
+     * @ORM\GeneratedValue
+     * @ORM\Column(type="integer")
+     */
+    private $id;
+
+    /**
+     * @ORM\Column(type="string", length=255)
+     */
+    private $name;
+
+    public function getId()
+    {
+        return $this->id;
+    }
+
+    public function getName()
+    {
+        return $this->name;
+    }
+
+    public function setName($name)
+    {
+        $this->name = $name;
+    }
+}
+```
 
 ### 2. Create Field Type Definition 
 
@@ -181,12 +226,16 @@ final class Type extends AbstractChoiceType
 {
     public function getFieldTypeIdentifier(): string
     {
-        return 'productcategory';
+        return 'product_category_choice';
     }
 }
 ```
 
 ### 3. Provide `ChoiceProvider` implementation 
+
+```php
+
+```
 
 ### 4. Configure services
 
