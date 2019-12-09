@@ -4,6 +4,11 @@
 
 The following example shows how to build the [U.S. State](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States) choice field type. 
 
+Implementation assumptions:
+
+* U.S. State will be a Value Object
+* List of all available choices will be stored in-memory
+
 ### 1. Create Value Object representing the state
 
 Create the Value Object representing the [U.S. State](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States) with two properties: the name and code of the state.
