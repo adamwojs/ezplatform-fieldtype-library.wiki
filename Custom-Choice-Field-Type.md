@@ -291,8 +291,8 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
     private function findChoices(ChoiceCriteria $criteria, ?int $offset = null, ?int $limit = null): Collection
     {
-        $qb = $this->createChoiceQueryBuilder($criteria);
-        $qb->addOrderBy('name', 'DESC');
+        $qb = $this->createChoiceQueryBuilder($criteria, 'c');
+        $qb->addOrderBy('c.name', 'DESC');
         $qb->setFirstResult($offset);
         $qb->setMaxResults($limit);
 
@@ -301,10 +301,10 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
     private function countChoices(ChoiceCriteria $criteria): int
     {
-        $qb = $this->createChoiceQueryBuilder($criteria);
-        $qb->select($qb->expr()->count('id'));
+        $qb = $this->createChoiceQueryBuilder($criteria, 'c');
+        $qb->select($qb->expr()->count('c.id'));
 
-        return $qb->getQuery()->getSingleScalarResult();
+        return (int)$qb->getQuery()->getSingleScalarResult();
     }
 
     private function createChoiceQueryBuilder(ChoiceCriteria $criteria, string $alias = 'c'): QueryBuilder
@@ -313,14 +313,14 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
         if ($criteria->hasValues()) {
             $qb->andWhere($qb->expr()->in(
-                'id',
+                $alias . '.id',
                 $criteria->getValues()
             ));
         }
 
         if ($criteria->getSearchTerm() !== null) {
             $qb->andWhere($qb->expr()->like(
-                'name',
+                $alias . '.name',
                 $criteria->getSearchTerm() . '*'
             ));
         }
