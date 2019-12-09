@@ -174,7 +174,7 @@ services:
 
 ### Example 2: Doctrine Entity
 
-The following example shows how to build the Product Category choice field type.
+The following example shows how to build the Product Category choice field type. 
 
 ### 1. Create Entity representing the product category
 
@@ -236,7 +236,7 @@ final class Type extends AbstractChoiceType
 {
     public function getFieldTypeIdentifier(): string
     {
-        return 'product_category_choice';
+        return 'productcategorychoice';
     }
 }
 ```
