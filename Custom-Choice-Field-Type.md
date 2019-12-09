@@ -1,3 +1,5 @@
+`ezplatform-fieldtype-library` provides abstract implementation of choice field type. 
+
 ## Example #1: Enumerated values 
 
 The following example shows how to build the [U.S. State](https://en.wikipedia.org/wiki/List_of_states_and_territories_of_the_United_States) choice field type. 
@@ -234,14 +236,137 @@ final class Type extends AbstractChoiceType
 ### 3. Provide `ChoiceProvider` implementation 
 
 ```php
+<?php
 
+declare(strict_types=1);
+
+namespace App\FieldType\ProductCategoryChoice;
+
+use AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractChoice\ChoiceCriteria;
+use AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractChoice\ChoiceList;
+use AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractChoice\ChoiceProvider as ChoiceProviderInterface;
+use App\Entity\ProductCategory;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\EntityManagerInterface;
+use Doctrine\ORM\QueryBuilder;
+
+final class ChoiceProvider implements ChoiceProviderInterface
+{
+    /** @var \Doctrine\ORM\EntityRepository */
+    private $repository;
+
+    public function __construct(EntityManagerInterface $em)
+    {
+        $this->repository = $em->getRepository(ProductCategory::class);
+    }
+
+    public function getChoiceList(ChoiceCriteria $criteria, ?int $offset = null, ?int $limit = null): ChoiceList
+    {
+        $totalCount = $this->countChoices($criteria);
+
+        $choices = [];
+        if ($totalCount !== 0) {
+            $choices = $this->findChoices($criteria, $offset, $limit)->toArray();
+        }
+
+        return new ChoiceList($choices, $totalCount);
+    }
+
+    public function getValueForChoice($choice): string
+    {
+        /** @var \App\Entity\ProductCategory $choice */
+        return $choice->getId();
+    }
+
+    public function getLabelForChoice($choice): string
+    {
+        /** @var \App\Entity\ProductCategory $choice */
+        return $choice->getName();
+    }
+
+    private function findChoices(ChoiceCriteria $criteria, ?int $offset = null, ?int $limit = null): Collection
+    {
+        $qb = $this->createChoiceQueryBuilder($criteria);
+        $qb->addOrderBy('name', 'DESC');
+        $qb->setFirstResult($offset);
+        $qb->setMaxResults($limit);
+
+        return $qb->getQuery()->execute();
+    }
+
+    private function countChoices(ChoiceCriteria $criteria): int
+    {
+        $qb = $this->createChoiceQueryBuilder($criteria);
+        $qb->select($qb->expr()->count('id'));
+
+        return $qb->getQuery()->getSingleScalarResult();
+    }
+
+    private function createChoiceQueryBuilder(ChoiceCriteria $criteria, string $alias = 'c'): QueryBuilder
+    {
+        $qb = $this->repository->createQueryBuilder($alias);
+
+        if ($criteria->hasValues()) {
+            $qb->andWhere($qb->expr()->in(
+                'id',
+                $criteria->getValues()
+            ));
+        }
+
+        if ($criteria->getSearchTerm() !== null) {
+            $qb->andWhere($qb->expr()->like(
+                'name',
+                $criteria->getSearchTerm() . '*'
+            ));
+        }
+
+        return $qb;
+    }
+}
 ```
 
 ### 4. Configure services
 
 ```yaml
-```
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
 
+    app.field_type.productcategorychoice:
+        class: App\FieldType\ProductCategoryChoice\Type
+        arguments:
+            $choiceProvider: '@app.field_type.productcategorychoice.choice_provider'
+        tags:
+            - { name: ezplatform.field_type, alias: productcategorychoice }
+
+    app.field_type.productcategorychoice.choice_provider:
+        class: App\FieldType\ProductCategoryChoice\ChoiceProvider
+
+    app.field_type.productcategorychoice.converter:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\Persistence\Legacy\Converter\ChoiceConverter
+        tags:
+            - { name: ezplatform.field_type.legacy_storage.converter, alias: productcategorychoice }
+
+    app.field_type.productcategorychoice.indexable:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractChoice\SearchField
+        tags:
+            - { name: ezplatform.field_type.indexable, alias: productcategorychoice }
+
+    app.field_type.productcategorychoice.form_mapper.value:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractChoice\FormMapper\FieldValueFormMapper
+        arguments:
+            $choiceProvider: '@app.field_type.productcategorychoice.choice_provider'
+        tags:
+            - { name: ezplatform.field_type.form_mapper.value, fieldType: productcategorychoice }
+
+    app.field_type.productcategorychoice.form_mapper.definition:
+        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractChoice\FormMapper\FieldDefinitionFormMapper
+        tags:
+            - { name: ezplatform.field_type.form_mapper.definition, fieldType: productcategorychoice }
+
+```
 
 ## Build-in `ChoiceProvider` implementations
 
