@@ -63,6 +63,8 @@ final class Type extends AbstractChoiceType
 
 ### 3. Provide `ChoiceProvider` implementation 
 
+List of the U.S. States (represented as State Value Object) is pretty small so in this example we will keep it in the memory. 
+
 ```php
 <?php
 
@@ -81,6 +83,7 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
     public function __construct()
     {
+        // Initialize states list
         foreach ($this->getAvailableStates() as $code => $name) {
             $this->states[] = new State($name, $code);
         }
@@ -93,11 +96,13 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
     public function getValueForChoice($choice): string
     {
+        /** @var \App\FieldType\State\State $choice */
         return $choice->getCode();
     }
 
     public function getLabelForChoice($choice): string
     {
+        /** @var \App\FieldType\State\State $choice */
         return $choice->getName();
     }
 
