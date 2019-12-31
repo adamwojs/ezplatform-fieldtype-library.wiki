@@ -91,7 +91,14 @@ final class ChoiceProvider implements ChoiceProviderInterface
 
     public function getChoiceList(ChoiceCriteria $criteria, ?int $offset = null, ?int $limit = null): ChoiceList
     {
-        return new ChoiceList($this->states, count($this->states));
+        $states = $this->states;
+        if ($criteria->hasValues()) {
+            $states = array_filter($this->states, static function (State $state) use($criteria) {
+                return in_array($state->getCode(), $criteria->getValues());
+            });
+        }
+
+        return new ChoiceList($states, count($this->states));
     }
 
     public function getValueForChoice($choice): string
