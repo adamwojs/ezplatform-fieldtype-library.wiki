@@ -98,7 +98,7 @@ final class ChoiceProvider implements ChoiceProviderInterface
             });
         }
 
-        return new ChoiceList($states, count($this->states));
+        return new ChoiceList($states, count($states));
     }
 
     public function getValueForChoice($choice): string
