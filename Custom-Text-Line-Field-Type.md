@@ -42,6 +42,7 @@ final class Format implements Format
 
     public function validate(FieldDefinition $fieldDefinition, string $text): bool
     {
+        // Validate value against pattern here !
         return preg_match(self::PATTERN, $text) !== 0;
     }
 }
@@ -49,7 +50,7 @@ final class Format implements Format
 
 ### 3. Configure services
 
-Add the following service definitions: 
+Add the following services definitions: 
 
 ```yaml
 services:
