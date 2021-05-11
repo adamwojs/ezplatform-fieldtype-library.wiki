@@ -1,8 +1,8 @@
-`ezplatform-fieldtype-library` provides an abstract implementation for the field types which value is represented as `string` e.g postcode code, phone number, e-mail. 
+`adamwojs/ibexa-formatted-textline` provides an abstract implementation for the field types which value is represented as `string` e.g postcode code, phone number, e-mail, isbn 
 
 ## Example
 
-The following example shows how to build the Postal Code field type. The accepted format is `DD-DDD` where the `D` is any digit e.g. `31-916` (it's the format used in Poland).    
+The following example shows how to build the Postal Code field type. The accepted format is `DD-DDD` where the `D` is any digit e.g. `31-916` (it's format used in Poland).    
 
 ### 1. Create Field Type Definition 
 
@@ -13,9 +13,9 @@ declare(strict_types=1);
 
 namespace App\FieldType\PostalCode;
 
-use AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractTextLine\Type as AbstractTextLine;
+use AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Type as FormattedTextLineType;
 
-final class Type extends AbstractTextLine
+final class Type extends FormattedTextLineType
 {
     public function getFieldTypeIdentifier(): string
     {
@@ -24,7 +24,7 @@ final class Type extends AbstractTextLine
 }
 ```
 
-### 2. Provide `TextLineFormat` implementation 
+### 2. Provide `AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Format` implementation 
 
 ```php
 <?php
@@ -33,10 +33,10 @@ declare(strict_types=1);
 
 namespace App\FieldType\PostalCode;
 
-use AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractTextLine\TextLineFormat;
+use AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Format;
 use eZ\Publish\API\Repository\Values\ContentType\FieldDefinition;
 
-final class Format implements TextLineFormat
+final class Format implements Format
 {
     private const PATTERN = '/^[0-9]{2}-[0-9]{3}$/';
 
@@ -69,28 +69,28 @@ services:
         class: App\FieldType\PostalCode\Format
 
     app.field_type.postalcode.converter:
-        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\Persistence\Legacy\Converter\TextLineConverter
+        class: AdamWojs\IbexaFormattedTextLineBundle\Persistence\Legacy\Converter\TextLineConverter
         tags:
             - { name: ezplatform.field_type.legacy_storage.converter, alias: postalcode }
 
     app.field_type.postalcode.indexable:
-        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractTextLine\SearchField
+        class: AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\SearchField
         tags:
             - { name: ezplatform.field_type.indexable, alias: postalcode }
 
     app.field_type.postalcode.form_mapper.value:
-        class: AdamWojs\EzPlatformFieldTypeLibrary\Core\FieldType\AbstractTextLine\FormMapper\FieldValueFormMapper
+        class: AdamWojs\IbexaFormattedTextLineBundle\Form\Mapper\FormattedTextLine\FieldValueFormMapper
         arguments:
             $format: '@app.field_type.postalcode.format'
         tags:
             - { name: ezplatform.field_type.form_mapper.value, fieldType: postalcode }
 ```
 
-## Build-in `TextLineFormat` implementations
+## Build-in `Format` implementations
 
-This package provides two default implementations of `TextLineFormat` interface which could be used by your field type:
+This package provides two default implementations of `AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Format` interface which could be used by your field type:
 
-### `NullTextLineFormat` 
+### `NullFormat` 
 
 It's accept all given data. 
 
@@ -98,11 +98,11 @@ It's accept all given data.
 services:
     # ...
     app.field_type.custom_text_line.format:
-        class: AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractTextLine\NullTextLineFormat
+        class: AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Format\NullFormat
 
 ```
 
-### `PatternTextLineFormat` 
+### `PatternFormat` 
 
 Accepts values matching regular expression passed as the first argument of the constructor 
 
@@ -110,7 +110,7 @@ Accepts values matching regular expression passed as the first argument of the c
 services:
     # ...
     app.field_type.custom_text_line.format:
-        class: AdamWojs\EzPlatformFieldTypeLibrary\API\FieldType\AbstractTextLine\PatternTextLineFormat
+        class: AdamWojs\IbexaFormattedTextLineBundle\FieldType\FormattedTextLine\Format\PatternFormat
         arguments:
             $pattern: '/^[0-9]{2}-[0-9]{3}$/'  
 ```
